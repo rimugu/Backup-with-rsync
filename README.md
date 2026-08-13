@@ -27,15 +27,13 @@ ssh connection must be stablished at least once before using
 
 	ssh -v u0_a174@192.168.0.197 -p 8022
 	
-	
-	record your termux user password
+record your termux user password
 	
 Install windows subsystem for linux (if is not in Linux)
 
 	wsl --install
 	
-	
-	Select ubuntu 
+Select ubuntu 
 	
 Create ssh keys
 
@@ -47,13 +45,13 @@ If using WSL, wsl files can be accessed from the windows using
 	
 If using WSL, configurations
 
-	#C:\Users\<UserName>\.wslconfig
+	C:\Users\<UserName>\.wslconfig
 	
-	#[wsl2]
+	[wsl2]
 	
-	#networkingMode=mirrored
+	networkingMode=mirrored
 	
-	#powershell wsl --shutdown
+	powershell wsl --shutdown
 	
 Copy script.d and config.d files into the pc
 
@@ -69,13 +67,13 @@ Modify config.d/backupfilesrsync.conf with the appropriate local values
 
 Usage: backupfilesrsync {--to |--from |--ToFrom |--FromTo} [--delete]
 
-~/scripts.d/backupfilesrsync.sh --to --delete
+	~/scripts.d/backupfilesrsync.sh --to --delete
 
-~/scripts.d/backupfilesrsync.sh --from --delete
+	~/scripts.d/backupfilesrsync.sh --from --delete
 
 can be added to .bashrc for alias
 
-alias backupfiles='~/scripts.d/backupfilesrsync.sh --to --delete'
+	alias backupfiles='~/scripts.d/backupfilesrsync.sh --to --delete'
 
 
 
