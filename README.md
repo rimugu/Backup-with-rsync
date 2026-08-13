@@ -103,10 +103,10 @@ Complete backupfilesrsync ssh keys
 
 #alias osmc2='ssh -v -p 8022 osmc@201.146.142.184'
 #osmcto() {
-#	echo /sdcard/
-#	rsync --progress --times --recursive --links --update --stats --human-readable --exclude .thumbnails -e 'ssh -p 8022 -i $baseFolder.ssh/id_rsa' "/mnt/c/Users/fhernandez7/OneDrive - DXC Production/Documents/Fabian/$1" osmc@201.146.142.184:/media/Elements/"$2" 
+#echo /sdcard/
+#rsync --progress --times --recursive --links --update --stats --human-readable --exclude .thumbnails -e 'ssh -p 8022 -i $baseFolder.ssh/id_rsa' "/mnt/c/Users/fhernandez7/OneDrive - DXC Production/Documents/Fabian/$1" osmc@201.146.142.184:/media/Elements/"$2" 
 #}
 #osmcfrom() {
-#	echo /sdcard/
-#	rsync --progress --times --recursive --links --update --stats --human-readable --exclude .thumbnails -e 'ssh -p 8022 -i $baseFolder.ssh/id_rsa' osmc@201.146.142.184:/media/Elements/"$1" "/mnt/c/Users/fhernandez7/OneDrive - DXC Production/Documents/Fabian/$2" 
+#echo /sdcard/
+#rsync --progress --times --recursive --links --update --stats --human-readable --exclude .thumbnails -e 'ssh -p 8022 -i $baseFolder.ssh/id_rsa' osmc@201.146.142.184:/media/Elements/"$1" "/mnt/c/Users/fhernandez7/OneDrive - DXC Production/Documents/Fabian/$2" 
 #}
