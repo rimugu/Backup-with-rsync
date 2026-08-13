@@ -81,32 +81,3 @@ Complete backupfilesrsync ssh keys
 
 
 *** backupfilesrsync notes
-
-#dos2unix backupfiles.sh
-
-#rsync --version
-#rsync --protocol=31
-#-o TCPKeepAlive=yes -o ClientAliveInterval=60 -o ClientAliveCountMax=99999
-#rsync -e 'ssh -o ServerAliveInterval=60' ...
-#rsync -vv
-#ssh -vv
-#rsync --force --preallocate --ipv4 --compress
-
-#rsync: connection unexpectedly closed (0 bytes received so far) [sender] #check on user whoami
-#rsync error: error in IPC code (code 14) #test without --delete # try the example for rsync below
-#ssh -p 8022 u0_a174@192.168.0.172
-#ssh -p 8022 -i $baseFolder.ssh/id_rsa 192.168.0.197
-#rsync --progress --times --recursive --links --update --stats --human-readable --exclude .thumbnails -e 'ssh -p 8022 -i /home/osmc/.ssh/osmc.id_rsa' /media/Elements/Audio/TremendaCorte/  u0_a174@192.168.0.197:/sdcard/TremendaCorte
-#rsync --progress --partial --times --recursive --links --update --stats --human-readable --exclude .thumbnails --exclude desktop.ini -e 'ssh -p 8022 -i $baseFolder.ssh/id_rsa' '/mnt/c/Users/fhernandez7/OneDrive - DXC Production/Documents/Fabian/Notes' 192.168.0.197:/sdcard/ --delete
-#rsync --port=8022 --progress --partial --times --recursive --links --update --stats --human-readable --exclude .thumbnails --exclude desktop.ini  '/mnt/c/Users/fhernandez7/OneDrive - DXC Production/Documents/Fabian/Notes' u0_a214@192.168.0.197:8022/sdcard/   DONT WORK
-#rsync '/mnt/c/Users/fhernandez7/OneDrive - DXC Production/Documents/Fabian/Notes' u0_a214@192.168.0.197:8022/sdcard/
-
-#alias osmc2='ssh -v -p 8022 osmc@201.146.142.184'
-#osmcto() {
-#echo /sdcard/
-#rsync --progress --times --recursive --links --update --stats --human-readable --exclude .thumbnails -e 'ssh -p 8022 -i $baseFolder.ssh/id_rsa' "/mnt/c/Users/fhernandez7/OneDrive - DXC Production/Documents/Fabian/$1" osmc@201.146.142.184:/media/Elements/"$2" 
-#}
-#osmcfrom() {
-#echo /sdcard/
-#rsync --progress --times --recursive --links --update --stats --human-readable --exclude .thumbnails -e 'ssh -p 8022 -i $baseFolder.ssh/id_rsa' osmc@201.146.142.184:/media/Elements/"$1" "/mnt/c/Users/fhernandez7/OneDrive - DXC Production/Documents/Fabian/$2" 
-#}
