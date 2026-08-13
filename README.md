@@ -27,11 +27,13 @@ ssh connection must be stablished at least once before using
 
 	ssh -v u0_a174@192.168.0.197 -p 8022
 	
-	record your termux user password here: 12230
+	
+	record your termux user password
 	
 Install windows subsystem for linux (if is not in Linux)
 
 	wsl --install
+	
 	
 	Select ubuntu 
 	
