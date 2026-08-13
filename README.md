@@ -1,7 +1,7 @@
 # Backup-with-rsync
 Syncs files between pc and celllphone with termux. sshd must be running (either manually execute "sshd") or termux service. rsync must be installed in all machines. In windows machine with wsl
 
-*** backupfilesrsync presentation
+*** backuprsync presentation
 
 This requires quiet a bit of initial setup, termux, wsl, ssh keys, etc.
 
@@ -9,7 +9,7 @@ But once setup can run without much intervention with standard tools much faster
 
 
 
-*** backupfilesrsync setup
+*** backuprsync setup
 
 Intall termux in android
 
@@ -37,7 +37,7 @@ Select ubuntu
 	
 Create ssh keys
 
-	See backupfilesrsync ssh keys
+	See backuprsync ssh keys
 	
 If using WSL, wsl files can be accessed from the windows using
 
@@ -55,29 +55,29 @@ If using WSL, configurations
 	
 Copy script.d and config.d files into the pc
 
-Change permissions on backupfilesrsync.sh
+Change permissions on backuprsync.sh
 
-	chmod 744 backupfilesrsync.sh
+	chmod 744 backuprsync.sh
 	
-Modify config.d/backupfilesrsync.conf with the appropriate local values
+Modify config.d/backuprsync.conf with the appropriate local values
 	
 	
 	
-*** backupfilesrsync Usage
+*** backuprsync Usage
 
-Usage: backupfilesrsync {--to |--from |--ToFrom |--FromTo} [--delete]
+Usage: backursync {--to |--from |--ToFrom |--FromTo} [--delete]
 
-	~/scripts.d/backupfilesrsync.sh --to --delete
+	~/scripts.d/backuprsync.sh --to --delete
 
-	~/scripts.d/backupfilesrsync.sh --from --delete
+	~/scripts.d/backuprsync.sh --from --delete
 
 can be added to .bashrc for alias
 
-	alias backupfiles='~/scripts.d/backupfilesrsync.sh --to --delete'
+	alias backupfiles='~/scripts.d/backuprsync.sh --to --delete'
 
 
 
-**** backupfilesrsync ssh keys
+**** backuprsync ssh keys
 
 To set up a public key in PuTTY, you need to generate a key pair using PuTTYgen, save the keys, and copy the public key to your remote server.Here is the step-by-step process.
 
@@ -119,12 +119,12 @@ Set correct permissions if needed:
 
 
 
-*** backupfilesrsync TODO
+*** backuprsync TODO
 
-Extend backupfilesrsync setup
+Extend backuprsync setup
 
-Complete backupfilesrsync ssh keys
+Complete backuprsync ssh keys
 
 
 
-*** backupfilesrsync notes
+*** backuprsync notes
