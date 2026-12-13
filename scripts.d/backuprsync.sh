@@ -1,16 +1,21 @@
 #!/bin/bash
+set -o pipefail
 source ~/config.d/backuprsync.conf
+if [ $? -ne 0 ] ; then   
+	echo "Configuration not found" 
+	exit 1
+fi
 
 ################################################################################
 #
 #  Script Name: backupfilesrsync.sh
 #  Author: rimugu
-#  Date Last Modified: 2026-08-13
+#  Date Last Modified: 2026-12-12
 #  Description: syncs files between pc and celllphone with termux
 #  sshd must be running (either manually execute "sshd") or termux service
 #  rsync must be installed in all machines, in windows machine with wsl
 #
-# 1. Use backupfilesrsync {--to |--from |--ToFrom |--FromTo} [--delete]
+# 1. Use backupfilesrsync {--to |--from |--ToFrom |--FromTo} [--delete|--size-only|--dry-run]
 # 2. Return for status
 #	 0     Success
 #	 1     Syntax or usage error
@@ -45,16 +50,23 @@ errorCode=0
 param1=$1
 
 rm -f $toOutput
+rm -f $baseFolder/logs.d/rsync.log
+touch $baseFolder/logs.d/rsync.log
 
 Result=0
 
 my_rsync() {
-	echo rsync --progress --force --ipv4 --partial --recursive --links --update --stats --human-readable --exclude '.thumbnails' --exclude 'desktop.ini' -e 'ssh -p 8022 -i '$baseFolder'/.ssh/id_rsa' "$@"  |& tee -a $toOutput
-	rsync --progress --force --ipv4 --partial --recursive --links --update --stats --human-readable --exclude '.thumbnails' --exclude 'desktop.ini' -e 'ssh -p 8022 -i '$baseFolder'/.ssh/id_rsa' "$@" |& tee -a $toOutput
+	echo rsync --progress --force --ipv4 --partial --recursive --links --update --times --modify-window=2 --stats --prune-empty-dirs --human-readable --log-file=$baseFolder/logs.d/rsync.log --exclude '.thumbnails' --exclude 'desktop.ini' -e " 'ssh -p 8022 -i '$baseFolder'/.ssh/id_rsa'\" "$@"  |& tee -a $toOutput
+	#test --itemize-changes --dry-run 
+	# --size-only fixes timestamps
+	rsync --progress --force --ipv4 --partial --recursive --links --update --times --modify-window=2 --stats --prune-empty-dirs --human-readable --log-file=$baseFolder/logs.d/rsync.log --exclude '.thumbnails' --exclude 'desktop.ini' -e 'ssh -p 8022 -i '$baseFolder'/.ssh/id_rsa' "$@" |& tee -a $toOutput
+	
 	rsyncResult=$?
 
-	if [ $rsyncResult -ne 0 ] ; then  
+	if [ $rsyncResult -ne 0 ] ; then   
 		errorCode=$((errorCode + 1))
+		echo -e "Error Count: ${ERROR}$errorCode${NC}"  |& tee -a $toOutput
+		echo " " |& tee -a $toOutput
 	fi
 }
 
@@ -66,15 +78,18 @@ finish_script (){
 	echo -e "Total Errors: 	${ERROR}${errorCode}${NC}" |& tee -a $toOutput
 	currentDate=$(date +%Y-%m-%dT%H:%M:%S%z)
 	echo -e "End Time:	${ALERT}$currentDate${NC}" |& tee >(sed 's/\x1b\[[0-9;]*m//g' >> $toOutput)
-	
+	echo "Use backupfilesrsync {--to |--from |--ToFrom |--FromTo} [--delete|--size-only|--dry-run]"
+	echo " " |& tee -a $toOutput
+		
 	exit $Result
 }
-
+	
 #Main
 echo " " |& tee -a $toOutput
 echo "BACKING UP FILES WITH RSYNC" |& tee -a $toOutput
 echo $currentDate  |& tee -a $toOutput
 echo " " |& tee -a $toOutput
+echo "Use backupfilesrsync {--to |--from |--ToFrom |--FromTo} [--delete|--size-only|--dry-run]"
 echo "Base Folder =		$baseFolder"  |& tee -a $toOutput
 echo "Base PC Folder =	$basePCFolder"  |& tee -a $toOutput
 echo "Base Cell Folder =	$baseCellFolder"  |& tee -a $toOutput
@@ -83,6 +98,7 @@ echo "Cell IP =		$cellIP"  |& tee -a $toOutput
 echo "User =			$user"  |& tee -a $toOutput
 echo "Param 1 =		${param1}" |& tee -a $toOutput
 echo "Param 2 =		${2}" |& tee -a $toOutput
+echo "rsync options=	$rsyncOptions"  |& tee -a $toOutput
 
 echo " " |& tee -a $toOutput
 echo -e "${ALERT}-------------------------------------------${NC}" |& tee >(sed 's/\x1b\[[0-9;]*m//g' >> $toOutput)
@@ -148,7 +164,6 @@ do
 		my_rsync "${folderFrom}" ${cellIP}:${folderTo} $2
 		Result=$?
 		echo " " |& tee -a $toOutput
-		echo Folder ${folder} result * To *:        $Result |& tee -a $toOutput
 	
 		folderFrom="$baseCellFolder$folder"
 		folderTo="$basePCFolder"
@@ -171,9 +186,12 @@ do
 
 done
 
-#date -u --iso-8601=s > /home/osmc/myip.txt
-#curl --location --ipv4 ifconfig.me >> /home/osmc/myip.txt
-#my_rsync /home/osmc/myip.txt $user@${cellIP}:${baseCellFolder}
+#echo " " |& tee -a $toOutput
+#echo -e "${ERROR}MyIP${NC}" |& tee -a $toOutput
+#date -u --iso-8601=s > ~/myip.txt
+#curl --location --ipv4 ifconfig.me >> ~/myip.txt
+#my_rsync ~/myip.txt $user@${cellIP}:${baseCellFolder}
+#echo " " |& tee -a $toOutput
 
 
 finish_script
